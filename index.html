@@ -283,7 +283,7 @@ async function ensureDataLoaded(){
  if(!vehicleWorkbook){try{vehicleWorkbook=await loadWorkbook(VEHICLE_FILE);if(!vehicleWorkbook.SheetNames.some(n=>/^\d+月$/.test(n)))vehicleWarning="号車割当表（月別シート）がありません。";}catch(e){vehicleWarning="号車割当表を読み込めませんでした。";}}
  if(!iconMap.size){try{const w=await loadWorkbook("bus_icon.xlsx");for(const r of sheetRows(w,w.SheetNames[0]).slice(1))if(r[0]&&r[1])iconMap.set(String(r[0]),String(r[1]));}catch(e){vehicleWarning+=" アイコン対応表を読み込めませんでした。";}}
 }
-function vehicleIcon(v){const n=String(v).replace(/号車$/,"");const f=/予備/.test(n)?"8_yobi.webp":iconMap.get(n);return f?`<img class="bus-icon" src="${esc(encodeURIComponent(f))}" alt="" onerror="this.hidden=true">`:"";}
+function vehicleIcon(v){const n=String(v).replace(/号車$/,"");const f=/予備/.test(n)?"8_yobi.png":iconMap.get(n);return f?`<img class="bus-icon" src="${esc(encodeURIComponent(f))}" alt="" onerror="this.hidden=true">`:"";}
 
 /* =============================
    運用表
